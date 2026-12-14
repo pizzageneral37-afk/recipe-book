@@ -52,3 +52,29 @@ Without a category in meta.json, one is guessed from the title and description: 
 ## Bot setup (done once)
 
 Menu button "📖 המתכונים שלי" opens the Pages URL (setChatMenuButton, default for all chats), commands /start and /recipes, Hebrew description and short description. The token lives in env TELEGRAM_RECIPE_BOT_TOKEN and must never be written to this repo. This app never calls setWebhook or getUpdates.
+
+## Grocery list for the nanny (grocery.txt contract)
+
+Every recipe gets /workspace/recipes/<slug>/grocery.txt: ONE plain-text block (no markdown, pastes cleanly into WhatsApp/Viber), simple English for a Filipino nanny shopping in Metro Manila, under about 3500 chars. Format:
+
+- Header: "GROCERY LIST - <English dish name> (<short description>)", "Servings: about N (...)", then one line "Store tips: SM Supermarket, Puregold, Robinsons. S&R for imported items."
+- Sections in this order, only those needed, upper-case heading then "- " items: PRODUCE, MEAT & FISH, DAIRY & EGGS, DRY GOODS & PANTRY, SAUCES & CONDIMENTS, OTHERS, CHECK AT HOME (buy only if missing: salt, water, oil, pepper...).
+- Each item: name plus Tagalog or local name where it helps (bawang = garlic, sibuyas = onion, kamatis = tomato, kamote = sweet potato), an exact amount in pack sizes PH stores sell ("1 pack 500g", "1 small bottle 250ml", "3 pcs"), scaled to the recipe, and a brand or store only for common items (SM Supermarket, Puregold, Robinsons, S&R). Name where imported or hard items are sold (S&R, Rustan's, Landmark, Healthy Options) and give a PH substitute for anything not sold here (ptitim becomes pearl couscous or orzo/risoni such as Barilla or San Remo; silan becomes date syrup at S&R, or honey).
+- Peso prices only when taken from a real fetched source. Currently none are included.
+- No emoji in the file (the app and the bot add the cart emoji).
+
+The routine writes grocery.txt right after recipe.md for every new recipe, runs publish.sh, then sends the message with the bot.
+
+build.py puts the text into each published record as "grocery" (null when the file is missing; the app then hides the button).
+
+### In the app
+Recipe detail view: button "Grocery list for nanny" opens a bottom sheet (English, LTR) with the text and a big Copy button (navigator.clipboard, falls back to a hidden textarea + execCommand, works in Telegram's webview) and a "Copied" toast. Deep link: ?r=<slug> on the app URL opens that recipe (e.g. https://pizzageneral37-afk.github.io/recipe-book/?r=rose-ptitim-risotto). A query parameter is used because Telegram rewrites the URL hash. index.html cache-busts styles/app with ?v=N: bump N whenever app.js or styles.css change (now 6).
+
+### In the bot
+    bash /workspace/recipe-book/tools/send_grocery.sh <chat_id> <slug>
+
+Sends one message to the chat: heading "Grocery list for nanny (tap to copy)" plus the list inside a <pre> block (HTML parse mode, tapping the block copies it in Telegram), with an inline web_app button under it that opens the recipe in the Mini App. Uses env TELEGRAM_RECIPE_BOT_TOKEN and never prints it. Telegram's copy_text button is limited to 256 chars, so it is not used. Exit 0 = sent. Note web_app buttons only work in private chats.
+Send it to the recipe's owner only (for Boss: chat 322931056). It is not sent automatically by build.py or publish.sh.
+
+Test: python3 tools/shot_grocery.py <base-url> <out.png> [slug] (mock user danivatz, opens the recipe, opens the sheet, taps Copy, screenshots).
+

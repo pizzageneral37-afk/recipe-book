@@ -111,6 +111,8 @@ for slug in sorted(os.listdir(SRC)):
     title_orig = re.sub(r"^[\d.,KkMm]+\s*views.*?\|\s*", "", title_orig).split("|")[0].strip()
     title_orig = re.split(r"(?<=[!?.])\s", title_orig)[0]
     if len(title_orig) > 120: title_orig = title_orig[:117].rsplit(" ", 1)[0] + "…"
+    gp = os.path.join(folder, "grocery.txt")
+    grocery = open(gp, encoding="utf-8").read().strip() if os.path.exists(gp) else None
     rec = {
         "slug": slug,
         "title": p["title"],
@@ -130,6 +132,7 @@ for slug in sorted(os.listdir(SRC)):
         "creator": p.get("creator") or info.get("uploader") or info.get("channel"),
         "added_at": added,
         "cover": cover(slug, folder),
+        "grocery": grocery,
     }
     for k, v in meta.items():
         rec[k] = v

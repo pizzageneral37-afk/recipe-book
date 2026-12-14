@@ -106,3 +106,20 @@ details.notes ul{margin:4px 0 0;padding-right:18px}
 .credit b{color:var(--ink)}
 @media (min-width:560px){.grid{grid-template-columns:repeat(3,1fr)}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* grocery list for nanny */
+.grocery-btn{display:flex;width:100%;align-items:center;justify-content:center;gap:10px;height:54px;border-radius:16px;margin-top:10px;background:var(--saffron);color:var(--saffron-ink);font-weight:800;font-size:17px;direction:ltr}
+.grocery-btn:active{transform:scale(.99)}
+body.sheet-open{overflow:hidden}
+.gs-back{position:fixed;inset:0;z-index:50;background:rgba(10,9,6,.5);display:flex;align-items:flex-end;justify-content:center;animation:fade .2s ease}
+.gs{width:100%;max-width:640px;max-height:88vh;display:flex;flex-direction:column;background:var(--surface);color:var(--ink);border-radius:var(--r-sheet) var(--r-sheet) 0 0;padding:10px 16px calc(16px + var(--safe-b));animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+.gs-grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 8px}
+.gs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
+.gs-head h2{font:400 22px/1.2 var(--display);margin:0}
+.gs-x{width:36px;height:36px;border-radius:50%;background:var(--line);font-size:24px;line-height:1;display:grid;place-items:center}
+.gs-text{flex:1;min-height:0;overflow:auto;margin:0 0 12px;padding:12px 14px;border-radius:14px;background:var(--page);border:1px solid var(--line);font:14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;white-space:pre-wrap;word-break:break-word;text-align:left;direction:ltr;user-select:text;-webkit-user-select:text}
+.gs-copy{flex:none;height:56px;border-radius:16px;background:var(--ink);color:var(--page);font-weight:800;font-size:19px}
+.gs-copy.done{background:var(--herb);color:#fff}
+#toast{position:fixed;left:50%;bottom:calc(96px + var(--safe-b));transform:translate(-50%,20px);z-index:60;background:rgba(18,16,10,.88);color:#fff;font-weight:700;padding:10px 18px;border-radius:999px;opacity:0;pointer-events:none;transition:.2s;direction:ltr}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+@keyframes fade{from{opacity:0}to{opacity:1}}
