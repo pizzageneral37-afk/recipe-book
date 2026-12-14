@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build recipes.json + compressed covers from /workspace/recipes/*/ (recipe.md, cover.jpg, meta.json, video.info.json)."""
+"""Build per-user data/<hash>.json files + compressed covers from /workspace/recipes/*/ (recipe.md, cover.jpg, meta.json, video.info.json)."""
 import json, os, re, sys, datetime
 from PIL import Image
 
@@ -139,14 +139,86 @@ for slug in sorted(os.listdir(SRC)):
     out.append(rec)
 
 out.sort(key=lambda r: r["added_at"], reverse=True)
-# drop covers of recipes that no longer exist
-keep = {os.path.basename(r["cover"]) for r in out if r["cover"]}
-for f in os.listdir(COV):
-    if f not in keep: os.remove(os.path.join(COV, f))
-data = {"count": len(out), "recipes": out}
-new = json.dumps(data, ensure_ascii=False, indent=1) + "\n"
-path = os.path.join(OUT, "recipes.json")
-old = open(path, encoding="utf-8").read() if os.path.exists(path) else ""
-if new != old:
-    open(path, "w", encoding="utf-8").write(new)
-print(f"built {len(out)} recipe(s)")
+
+# ---- per-user data files -------------------------------------------------
+# Each user gets data/<sha256("foodeyal:" + telegram_user_id)>.json and/or
+# data/<sha256("foodeyal:u:" + lowercase_username)>.json (fallback when the id is unknown).
+import hashlib, shutil
+DEFAULT_OWNER = "danivatz"
+HERE = OUT
+DATA = os.path.join(OUT, "data")
+
+def read_json(path, default):
+    try:
+        with open(path, encoding="utf-8") as f: return json.load(f)
+    except Exception: return default
+
+def norm_user(u):
+    return str(u or "").strip().lstrip("@").lower()
+
+def h_id(uid):
+    return hashlib.sha256(("foodeyal:" + str(uid)).encode("utf-8")).hexdigest()
+
+def h_name(name):
+    return hashlib.sha256(("foodeyal:u:" + norm_user(name)).encode("utf-8")).hexdigest()
+
+allowed = []
+ap = os.path.join(HERE, "allowed_users.txt")
+if os.path.exists(ap):
+    for l in open(ap, encoding="utf-8"):
+        u = norm_user(l)
+        if u and not u.startswith("#") and u not in allowed: allowed.append(u)
+users = {norm_user(k): str(v) for k, v in (read_json(os.path.join(HERE, "users.json"), {}) or {}).items() if v not in (None, "")}
+id_to_name = {}
+for k, v in users.items(): id_to_name.setdefault(v, k)
+
+# owner per recipe -> (username or None, id or None)
+groups = {}   # username -> list of recipes (recipes without a username are keyed by "id:<id>")
+PRIVATE = ("owner_id", "owner_username")
+for rec in out:
+    oid = rec.get("owner_id")
+    oid = str(oid) if oid not in (None, "") else None
+    oname = norm_user(rec.get("owner_username")) or None
+    if not oid and not oname:
+        oname = DEFAULT_OWNER
+    if not oname and oid: oname = id_to_name.get(oid)
+    if not oid and oname: oid = users.get(oname)
+    rec["_owner_id"], rec["_owner_name"] = oid, oname
+    key = oname or ("id:" + oid)
+    if allowed and oname and oname not in allowed:
+        print(f"note: {rec['slug']} belongs to @{oname}, who is not in allowed_users.txt (still published to that user's own file)")
+    groups.setdefault(key, []).append(rec)
+
+# every allowed user gets a file, so invited users see a proper empty book before their first recipe
+for u in allowed:
+    groups.setdefault(u, [])
+
+os.makedirs(DATA, exist_ok=True)
+written = {}
+for key, recs in groups.items():
+    uname = None if key.startswith("id:") else key
+    ids = {r["_owner_id"] for r in recs if r["_owner_id"]}
+    if uname and users.get(uname): ids.add(users[uname])
+    if not uname: ids.add(key[3:])
+    pub = [{k: v for k, v in r.items() if k not in PRIVATE and not k.startswith("_")} for r in recs]
+    body = json.dumps({"count": len(pub), "recipes": pub}, ensure_ascii=False, indent=1) + "\n"
+    names = []
+    if uname: names.append(h_name(uname))
+    for i in sorted(ids): names.append(h_id(i))
+    for n in names:
+        if n in written and written[n] != key:
+            print(f"warning: hash collision between {written[n]} and {key}", file=sys.stderr)
+        written[n] = key
+        p = os.path.join(DATA, n + ".json")
+        old = open(p, encoding="utf-8").read() if os.path.exists(p) else ""
+        if old != body: open(p, "w", encoding="utf-8").write(body)
+for f in os.listdir(DATA):
+    if f.endswith(".json") and f[:-5] not in written: os.remove(os.path.join(DATA, f))
+# no global list of all recipes in the public repo
+gp = os.path.join(OUT, "recipes.json")
+if os.path.exists(gp): os.remove(gp)
+for r in out:
+    r.pop("_owner_id", None); r.pop("_owner_name", None)
+print(f"built {len(out)} recipe(s) into {len(written)} per-user file(s) for {len(groups)} user(s)")
+for key in sorted(groups):
+    print(f"  {key}: {len(groups[key])} recipe(s)")

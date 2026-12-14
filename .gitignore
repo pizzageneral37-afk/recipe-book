@@ -2,3 +2,7 @@
 *.wav
 __pycache__/
 .DS_Store
+allowed_users.txt
+users.json
+allowed_chats.txt
+recipes.json

@@ -170,10 +170,54 @@ $("#q").addEventListener("input", function(e){ state.q = e.target.value; renderL
 $("#grid").addEventListener("click", function(e){ if (e.target.closest(".card")) hap.tap(); });
 window.addEventListener("hashchange", route);
 
-fetch("recipes.json?t=" + Date.now(), {cache:"no-store"}).then(function(r){ return r.json(); }).then(function(d){
-  state.recipes = d.recipes || [];
-  renderChips(); renderList(); route();
-}).catch(function(){
-  $("#count-line").textContent = "לא הצלחתי לטעון את המתכונים. סגור ופתח שוב את ספר המתכונים.";
-});
+// ---- per-user books -----------------------------------------------------
+// data/<sha256("foodeyal:" + user.id)>.json, fallback data/<sha256("foodeyal:u:" + username_lowercase)>.json
+function sha256hex(str){
+  return crypto.subtle.digest("SHA-256", new TextEncoder().encode(str)).then(function(buf){
+    return Array.prototype.map.call(new Uint8Array(buf), function(b){ return ("0" + b.toString(16)).slice(-2); }).join("");
+  });
+}
+function fetchBook(hash){
+  return fetch("data/" + hash + ".json?t=" + Date.now(), {cache:"no-store"}).then(function(r){
+    if (r.status === 404) return null;
+    if (!r.ok) throw new Error("http " + r.status);
+    return r.json();
+  });
+}
+function showNotice(title, text){
+  $("#list-view").querySelector(".tools").hidden = true;
+  $("#grid").innerHTML = "";
+  $("#count-line").textContent = title;
+  var e = $("#empty"); e.hidden = false; e.textContent = text;
+}
+function tgUser(){
+  try { return (tg && tg.initDataUnsafe && tg.initDataUnsafe.user) || null; } catch(e){ return null; }
+}
+function loadBook(){
+  var u = tgUser();
+  if (!u || (u.id == null && !u.username)) {
+    showNotice("הספר האישי שלך", "כדי לראות את ספר המתכונים, פתח אותו מתוך הבוט @Foodeyalbot בטלגרם (הכפתור ״📖 המתכונים שלי״).");
+    return;
+  }
+  if (!(window.crypto && crypto.subtle)) {
+    $("#count-line").textContent = "לא הצלחתי לטעון את המתכונים. סגור ופתח שוב את ספר המתכונים.";
+    return;
+  }
+  var uname = String(u.username || "").replace(/^@/, "").toLowerCase();
+  var byId = (u.id != null) ? sha256hex("foodeyal:" + u.id).then(fetchBook) : Promise.resolve(null);
+  byId.then(function(d){
+    if (d) return d;
+    return uname ? sha256hex("foodeyal:u:" + uname).then(fetchBook) : null;
+  }).then(function(d){
+    state.recipes = (d && d.recipes) || [];
+    renderChips(); renderList(); route();
+    if (!state.recipes.length) {
+      var e = $("#empty"); e.hidden = false;
+      e.textContent = "עדיין אין מתכונים, שלח לבוט לינק לסרטון";
+    }
+  }).catch(function(){
+    $("#count-line").textContent = "לא הצלחתי לטעון את המתכונים. סגור ופתח שוב את ספר המתכונים.";
+  });
+}
+loadBook();
 })();
