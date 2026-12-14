@@ -1,5 +1,5 @@
 {
- "count": 4,
+ "count": 5,
  "recipes": [
   {
    "slug": "asado-cubes-onion-jam",
@@ -55,6 +55,63 @@
    "added_at": "2026-12-15",
    "cover": "covers/asado-cubes-onion-jam.webp",
    "grocery": "GROCERY LIST - Asado Cubes in Onion Jam (slow-baked beef with onions)\nServings: about 6 to 8 (uses 2 kg beef)\nStore tips: SM Supermarket, Puregold, Robinsons. S&R for imported items.\nNeeds an oven (3.5 hours) and a big covered pot.\n\nPRODUCE\n- White onion / sibuyas puti: 5 big pieces (about 1 kg)\n\nMEAT & FISH\n- Beef short ribs, boneless (or beef short plate / beef belly, the fatty cut): about 2 kg. Ask the butcher at the meat counter to cut it into cubes about 4cm x 4cm. Keep the fat on the meat. (SM, Robinsons, S&R meat section; Puregold meat section)\n\nSAUCES & CONDIMENTS\n- Silan is date syrup and is hard to find here. Look for date syrup at S&R, Rustan's or Healthy Options (1 small bottle). If not available buy 1 small bottle of honey / pulot-pukyutan (about 250ml) or dark molasses. Need 4 big spoons in total.\n\nDRY GOODS & PANTRY\n- White rice / bigas, to serve with the meat: 1 kg (check at home first)\n\nOTHERS\n- Baking paper / parchment paper: 1 roll\n- Aluminum foil, heavy duty: 1 roll\n\nCHECK AT HOME (buy only if missing)\n- Olive oil: 1 small bottle 250ml (need 3 spoons)\n- Salt / asin\n- Black pepper / paminta, ground (1 teaspoon)\n- Water\n\nCooking note: the pot must be sealed tight with baking paper and foil so the liquid does not dry out."
+  },
+  {
+   "slug": "garlic-butter-pull-apart-bread",
+   "title": "לחם שום ועשבי תיבול נפתח",
+   "title_original": "המתכון הזה טוב כמו שהוא נראה???",
+   "title_en": "Garlic Butter Pull-Apart Bread",
+   "description": "כדורי בצק פיצה מוכן טבולים בחמאת שום ועשבי תיבול, בשכבות עם גבינה מגורדת בתבנית אינגליש קייק, נאפים לזהוב ונמתחים בגבינה.",
+   "category": "מאפים",
+   "tags": [
+    "לחם שום",
+    "בצק פיצה",
+    "גבינה",
+    "חמאה",
+    "צמחוני",
+    "אירוח"
+   ],
+   "time": "30 דק׳",
+   "time_full": "כ-20 דקות אפייה למתכון הבסיסי (בערך 30 דקות כשמכפילים), ועוד 10 דקות מנוחה",
+   "servings": null,
+   "ingredients": [
+    "2 כדורי בצק פיצה מוכן (בסרטון: בצק פיצה קראסט של שמרית)",
+    "50 גרם חמאה לא מומלחת (רבע בלוק. אפשר להמיס קצת יותר כדי שיישאר להברשה אחרי האפייה)",
+    "5 שיני שום כתושות",
+    "חופן קטן של עשבי תיבול קצוצים (פטרוזיליה ועירית)",
+    "1 כפית מלח",
+    "1 כפית אבקת שום",
+    "1 כפית אורגנו (יבש או טרי)",
+    "100 גרם גבינה מגורדת (בערך)"
+   ],
+   "steps": [
+    "חותכים את כדורי הבצק לרצועות ואז לחתיכות קטנות, ומגלגלים כל חתיכה לכדור קטן (בערך בגודל אגוז). אין צורך בהתפחה. מניחים בצד.",
+    "בסיר או מחבת רחבה ממיסים את החמאה על אש נמוכה.",
+    "מוסיפים לחמאה את עשבי התיבול, השום הכתוש, אבקת השום, המלח והאורגנו, ומערבבים.",
+    "מגלגלים את כדורי הבצק בחמאת השום עד שכולם מצופים היטב.",
+    "מרפדים תבנית אינגליש קייק בנייר אפייה ומסדרים שכבה ראשונה של כדורים.",
+    "מפזרים שכבה נדיבה של גבינה מגורדת, מסדרים שכבה שנייה של כדורים ומעליה עוד שכבת גבינה, עד שנגמרים הכדורים.",
+    "אופים בתנור שחומם ל-180 מעלות טורבו כ-20 דקות (טמפרטורה פנימית של 90 מעלות למי שעובד עם מדחום). במתכון כפול מכפילים גם את זמן האפייה. בסרטון, במתכון הכפול, נאפה כחצי שעה.",
+    "מוציאים, ואם נשארה חמאת שום מברישים בה את הלחם מלמעלה.",
+    "נותנים לו לנוח 10 דקות לפני שמוציאים מהתבנית ופותחים."
+   ],
+   "tips": [
+    "לא לוותר על 10 דקות המנוחה אחרי האפייה.",
+    "כדאי להמיס קצת יותר חמאה כדי שיישאר להברשה בסוף.",
+    "מדחום עוזר לדעת מתי זה מוכן (90 מעלות בפנים), אבל לא חובה.",
+    "בצק מוכן חוסך התפחה ובלגן."
+   ],
+   "notes": [
+    "הכמויות מהכיתוב של הפוסט ומתאימות למתכון הבסיסי. בסרטון היוצר הכפיל את הכמויות (100 גרם חמאה) ואפה כחצי שעה.",
+    "סוג הגבינה המגורדת לא צוין. בסרטון היא נראית כמו גבינה צהובה מגורדת (כמו מוצרלה).",
+    "בכיתוב כתוב חמאה לא מומלחת. בסרטון הוא מתלבט בין מומלחת ללא מומלחת."
+   ],
+   "source_url": "https://www.facebook.com/share/r/1E4cGpjSKf/",
+   "creator": "Ron Shirazi",
+   "added_at": "2026-12-15",
+   "cover": "covers/garlic-butter-pull-apart-bread.webp",
+   "grocery": "GROCERY LIST - Garlic Butter Pull-Apart Bread (pizza dough balls with garlic herb butter and cheese, baked in a loaf pan)\nServings: 1 loaf pan (basic recipe; buy double if Sir wants the big version like in the video)\nStore tips: SM Supermarket, Puregold, Robinsons. S&R for imported items.\n\nPRODUCE\n- Garlic / bawang: 1 small head (need 5 cloves)\n- Fresh parsley / perehil: 1 small bunch or pack\n- Chives (or green onion / dahon ng sibuyas if no chives): 1 small bunch. Chives are at S&R, Rustan's or SM/Robinsons herb section.\n\nDAIRY & EGGS\n- Unsalted butter / mantikilya: 1 pack 225g, e.g. Anchor Unsalted or Magnolia Gold Unsalted (need about 50g, a little extra is good for brushing)\n- Grated cheese: 1 pack 200g shredded mozzarella (or mozzarella-cheddar mix), e.g. Emborg or Magnolia Quickmelt shredded (S&R, SM, Robinsons). Need about 100g.\n\nDRY GOODS & PANTRY\n- Ready pizza dough: 2 balls, about 250g each. Ask at S&R or the bakery/deli section for frozen pizza dough. If not available: 1 kg ready bread dough from a bakery, or make pizza dough at home with 500g all-purpose flour (harina) + 1 sachet instant yeast.\n- Garlic powder: 1 small bottle, e.g. McCormick (spice aisle)\n- Dried oregano: 1 small bottle, e.g. McCormick (spice aisle)\n\nOTHERS\n- Baking paper / parchment paper: 1 roll (baking aisle)\n- Loaf pan (rectangular bread pan), if none at home: SM Home, Robinsons Department Store\n\nCHECK AT HOME (buy only if missing)\n- Salt / asin (need 1 teaspoon)\n\nCooking note: oven 180 C (fan), about 20 minutes. If making double, about 30 to 40 minutes. Let it rest 10 minutes before taking it out.",
+   "video_id": "1197578186041568"
   },
   {
    "slug": "ptitim-hot-dogs",
